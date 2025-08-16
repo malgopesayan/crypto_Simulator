@@ -1,0 +1,119 @@
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary-color: #007bff;
+    --text-color: #333;
+    --border-color: #3ae2c1;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+h1, h2, h3 {
+    color: var(--text-color);
+}
+.grid-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.full-width {
+    grid-column: 1 / -1;
+}
+.controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: #0056b3;
+}
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+form, #mine-block-section {
+    display: flex;
+    flex-direction: column;
+}
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+.table-container {
+    max-height: 250px;
+    overflow-y: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* This is important for controlling widths */
+}
+th, td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #3ae2c1;
+    /* Remove word-break, we are truncating now */
+    white-space: nowrap; /* Prevent even truncated text from wrapping */
+    overflow: hidden; /* Hide anything that still overflows */
+    text-overflow: ellipsis; /* Add "..." if content is still too long */
+}
+/* --- NEW CSS TO CONTROL COLUMN WIDTHS --- */
+th:nth-child(1), td:nth-child(1) { width: 15%; } /* User column */
+th:nth-child(2), td:nth-child(2) { width: 35%; } /* Public Key column */
+th:nth-child(3), td:nth-child(3) { width: 35%; } /* Private Key column */
+th:nth-child(4), td:nth-child(4) { width: 10%; } /* Balance column */
+
+th {
+    background-color: #f2f2f2;
+}
+tbody tr:hover {
+    background-color: #e9f5ff;
+    cursor: pointer;
+}
+pre {
+    background-color: #2d2d2d;
+    color: #f1f1f1;
+    padding: 15px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+th, td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #3ae2c1;
+    word-break: break-all;
+}

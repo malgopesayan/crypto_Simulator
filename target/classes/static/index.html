@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Simulator Web Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Crypto Simulator</h1>
+
+    <div class="grid-container">
+        <!-- Wallets Section -->
+        <section class="card">
+            <h2>Wallets</h2>
+            <div class="controls">
+                <button id="create-wallet-btn">Create New Wallet (100.0)</button>
+                <button id="refresh-all-btn">Refresh All Data</button>
+            </div>
+            <div class="table-container">
+                <table id="wallet-table">
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Public Key (Click to copy)</th>
+                        <th>Private Key </th>
+                        <th>Balance</th>
+                    </tr>
+                    </thead>
+                    <tbody id="wallet-table-body">
+                    <!-- Wallet rows will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Actions Section -->
+        <section class="card">
+            <h2>Actions</h2>
+            <!-- Send Transaction Form -->
+            <form id="send-tx-form">
+                <h3>Send Transaction</h3>
+                <label for="sender-public-key">Sender Public Key:</label>
+                <input type="text" id="sender-public-key" required>
+
+                <label for="sender-private-key">Sender Private Key:</label>
+                <input type="text" id="sender-private-key" required>
+
+                <label for="receiver-public-key">Receiver Public Key:</label>
+                <input type="text" id="receiver-public-key" required>
+
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" step="0.1" required>
+
+                <button type="submit">Send Transaction</button>
+            </form>
+            <hr>
+            <!-- Mine Block Form -->
+            <div id="mine-block-section">
+                <h3>Mine Block</h3>
+                <label for="miner-key-input">Miner Public Key:</label>
+                <input type="text" id="miner-key-input" required>
+                <button id="mine-block-btn">Mine Block & Get Reward</button>
+            </div>
+        </section>
+
+        <!-- Blockchain View -->
+        <section class="card full-width">
+            <h2>Blockchain</h2>
+            <pre><code id="blockchain-view">Loading...</code></pre>
+        </section>
+
+        <!-- Pending Transactions View -->
+        <section class="card full-width">
+            <h2>Mempool</h2>
+            <pre><code id="pending-tx-view">Loading...</code></pre>
+        </section>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
